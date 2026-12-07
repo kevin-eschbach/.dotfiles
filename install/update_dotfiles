@@ -40,3 +40,14 @@ ln -sf $dotfiles_dir/agents/CLAUDE.md $HOME/.claude/CLAUDE.md
 ln -sfn $dotfiles_dir/agents/rules $HOME/.claude/rules
 ln -sf $dotfiles_dir/agents/AGENTS.md $HOME/.codex/AGENTS.md
 ln -sf $dotfiles_dir/agents/AGENTS.md $HOME/.config/opencode/AGENTS.md
+
+## Agent skills: link each skill on its own, because `npx skills` also
+## installs into these dirs and tracks them in ~/.agents/.skill-lock.json.
+## ~/.agents/skills is read by Codex and opencode, ~/.claude/skills by Claude Code.
+mkdir -p $HOME/.agents/skills $HOME/.claude/skills
+for skill_dir in $dotfiles_dir/agents/skills/*/; do
+    [ -d "$skill_dir" ] || continue
+    skill_dir="${skill_dir%/}"
+    ln -sfn "$skill_dir" "$HOME/.agents/skills/$(basename "$skill_dir")"
+    ln -sfn "$skill_dir" "$HOME/.claude/skills/$(basename "$skill_dir")"
+done
