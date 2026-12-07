@@ -19,5 +19,3 @@
     - Use descriptive names for everything. Names should state the purpose of the function/modules/etc
 - When writing documentation be descriptive but concise. Do not be overly verbose.
 - When a major decision is made give me a hint to document it
-
-
