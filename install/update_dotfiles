@@ -31,3 +31,12 @@ ln -sf $dotfiles_dir/rofi/config.rasi $HOME/.config/rofi/config.rasi
 ln -sf $dotfiles_dir/alacritty.toml $HOME/.alacritty.toml
 ln -sf $dotfiles_dir/newsboat/urls $HOME/.newsboat/urls
 ln -sf $dotfiles_dir/newsboat/config $HOME/.newsboat/config
+
+## Agent instructions (Claude Code, Codex, opencode)
+$dotfiles_dir/agents/build_agents_md
+mkdir -p $HOME/.claude $HOME/.codex $HOME/.config/opencode
+rm -rf $HOME/.claude/rules
+ln -sf $dotfiles_dir/agents/CLAUDE.md $HOME/.claude/CLAUDE.md
+ln -sfn $dotfiles_dir/agents/rules $HOME/.claude/rules
+ln -sf $dotfiles_dir/agents/AGENTS.md $HOME/.codex/AGENTS.md
+ln -sf $dotfiles_dir/agents/AGENTS.md $HOME/.config/opencode/AGENTS.md

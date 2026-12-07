@@ -1,3 +1,4 @@
 nvim/plugin/*
 install_progress.txt
 newsboat/cache.db
+agents/AGENTS.md
